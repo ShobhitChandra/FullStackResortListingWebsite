@@ -5,7 +5,7 @@ const { isLoggedIn, isOwner, validateListing } = require("../middleware.js");
 const listingController = require("../controller/listing.js");
 const multer = require('multer');
 const { storage } = require("../cloudConfig.js");
-const upload = multer({ storage });
+const upload = multer({ storage }); // middleware primary used for storing files.
 const Listing = require("../models/listing.js");
 
 // show all listings
