@@ -13,6 +13,11 @@ passport.use(new LocalStrategy({
     passwordField: 'user[password]'
 }, User.authenticate()));
 
+// Root route - redirect to listings
+router.get("/", (req, res) => {
+    res.redirect("/listings");
+});
+
 router.get("/signup", (req, res) => {
     res.render("users/signup");
 });
