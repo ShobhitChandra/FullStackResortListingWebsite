@@ -1,4 +1,4 @@
-if(process.env.NODE_ENV != "PRODUCTION"){
+if(process.env.NODE_ENV !== "production"){
     require('dotenv').config();
 }
 
@@ -107,6 +107,8 @@ app.use((err, req, res, next) => {
     res.status(statusCode).render("listings/error", { err, statusCode })
 });
 
-app.listen(8080, () => {
-    console.log("App is listning on port 8080");
+const PORT = process.env.PORT || 8080;
+
+app.listen(PORT, () => {
+    console.log(`App is listening on port ${PORT}`);
 });
