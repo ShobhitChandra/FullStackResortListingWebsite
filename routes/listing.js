@@ -8,6 +8,22 @@ const { storage } = require("../cloudConfig.js");
 const upload = multer({ storage }); // middleware primary used for storing files.
 const Listing = require("../models/listing.js");
 
+// Debug route to check database connection
+router.get("/debug", wrapAsync(async (req, res) => {
+    const count = await Listing.countDocuments();
+    const sample = await Listing.findOne();
+    res.json({
+        status: "connected",
+        totalListings: count,
+        sampleListing: sample ? {
+            title: sample.title,
+            location: sample.location,
+            country: sample.country
+        } : null,
+        dbName: require('mongoose').connection.name
+    });
+}));
+
 // show all listings
 router.get("/", wrapAsync(listingController.showall));
 
@@ -32,7 +48,7 @@ router.get("/new", isLoggedIn, (req, res) => {
 router.post(
   "/",
   isLoggedIn,
-  upload.single("listings[img]"), // ✅ Must be here
+  upload.single("listings[img]"), // Must be here
   wrapAsync(listingController.addListing)
 );
 
